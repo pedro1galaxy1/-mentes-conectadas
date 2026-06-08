@@ -1,0 +1,10 @@
+# Dependências (não há, mas por segurança)
+node_modules/
+
+# Vercel
+.vercel
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

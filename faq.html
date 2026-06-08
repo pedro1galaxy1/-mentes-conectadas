@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Perguntas Frequentes — Mentes Conectadas</title>
+  <meta name="description" content="Perguntas frequentes sobre o livro Mentes Conectadas, a gincana, temas abordados e como participar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a> › FAQ</div>
+      <h1>Perguntas Frequentes</h1>
+      <p>Reunimos as dúvidas mais comuns sobre o livro, a gincana e os temas abordados.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q">O livro é indicado para quem não é da área de saúde ou educação? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>Sim. Embora seja baseado em ciência, o livro foi escrito em linguagem acessível, com exemplos do cotidiano. É voltado a pais, mães, cuidadores e qualquer pessoa interessada no tema — sem exigir conhecimento prévio.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">A partir de que idade as recomendações se aplicam? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>O livro cobre dos 0 aos 12 anos, com diretrizes específicas por faixa etária. Há capítulos dedicados à primeira infância (0–3), idade pré-escolar (3–6) e anos escolares (6–12).</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">O que é a gincana e como participo? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>A gincana é um quiz interativo gratuito, mencionado no livro, com perguntas sobre neurodesenvolvimento e IA. Basta acessar a página <a href="quiz.html">Gincana</a>, clicar em "Iniciar" e responder. No final você recebe pontuação, medalhas e pode entrar no ranking.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Preciso ter lido o livro para jogar a gincana? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>Não. A gincana funciona como uma porta de entrada divertida ao tema. Cada pergunta traz uma explicação científica, então você aprende jogando — e quem leu o livro tende a se sair ainda melhor.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">A gincana é gratuita? Meus dados ficam salvos? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>É 100% gratuita. O ranking demonstrativo é salvo apenas no seu próprio navegador (armazenamento local), não enviamos esses dados a servidores. Saiba mais na <a href="privacidade.html">Política de Privacidade</a>.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Quais temas o livro aborda? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>Desenvolvimento cognitivo na infância, funções executivas, impacto de telas e algoritmos na atenção, IA conversacional e linguagem, sono e bem-estar, e estratégias de mediação parental — sempre com base em evidências.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">O livro é contra o uso de tecnologia pelas crianças? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>Não. A proposta é o uso intencional: a tecnologia não é vilã nem solução mágica. O livro mostra como, quanto e com quem usar para que ela favoreça — em vez de prejudicar — o desenvolvimento.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Em quais formatos posso comprar? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>Capa dura, brochura e e-book. Veja todas as opções e livrarias na página <a href="onde-comprar.html">Onde Comprar</a>.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">A autora ministra palestras e formações? <span class="chev">▾</span></button>
+          <div class="faq-a"><div>Sim. Para convites de palestras, formações de professores ou entrevistas, utilize a página de <a href="contato.html">Contato</a> selecionando o assunto correspondente, ou acesse o <a href="imprensa.html">kit de imprensa</a>.</div></div>
+        </div>
+      </div>
+
+      <div class="text-center" style="margin-top:40px">
+        <p class="muted">Não encontrou sua dúvida?</p>
+        <a class="btn btn--primary" href="contato.html">Fale conosco</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js" data-page="faq"></script>
+  <script>
+    document.querySelectorAll(".faq-q").forEach(function (q) {
+      q.addEventListener("click", function () {
+        var item = q.parentElement;
+        var a = item.querySelector(".faq-a");
+        var open = item.classList.toggle("open");
+        a.style.maxHeight = open ? a.scrollHeight + "px" : null;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gincana do Conhecimento — Mentes Conectadas</title>
+  <meta name="description" content="Teste seus conhecimentos sobre IA e neurodesenvolvimento infantil na gincana interativa do livro Mentes Conectadas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <section class="section">
+    <div class="container">
+      <div class="quiz-shell">
+
+        <!-- ====== TELA 1: INÍCIO ====== -->
+        <div id="screen-start">
+          <div class="text-center" style="margin-bottom:30px">
+            <span class="eyebrow">Gincana do Conhecimento</span>
+            <h1>Você entende a mente infantil na era da IA?</h1>
+            <p class="lead mx-auto" style="text-align:center">Uma gincana lúdica baseada na neurociência e no conteúdo do livro <strong>Mentes Conectadas</strong>. Responda, ganhe medalhas e entre no ranking.</p>
+          </div>
+
+          <div class="quiz-card">
+            <h3 style="margin-bottom:6px">Como funciona</h3>
+            <p class="muted" style="margin-bottom:0">Leia com atenção antes de começar:</p>
+            <ul class="quiz-rules">
+              <li><span class="num">1</span> São <strong><span id="qTotalLabel">8</span> perguntas</strong> de múltipla escolha sobre cognição e neurodesenvolvimento.</li>
+              <li><span class="num">2</span> Cada pergunta tem <strong>25 segundos</strong>. Se o tempo acabar, ela conta como não respondida.</li>
+              <li><span class="num">3</span> Após responder, você vê a <strong>explicação científica</strong> de cada questão.</li>
+              <li><span class="num">4</span> No final, receba sua <strong>pontuação, medalha</strong> e entre no <strong>ranking</strong>.</li>
+            </ul>
+            <div class="tag-row" style="margin-bottom:24px">
+              <span class="chip">🧠 Cognição</span>
+              <span class="chip">🤖 IA &amp; infância</span>
+              <span class="chip">⏱ ~3 min</span>
+              <span class="chip">🏅 Gamificado</span>
+            </div>
+            <button class="btn btn--primary btn--lg btn--block" id="startBtn">🚀 Iniciar a gincana</button>
+            <p class="form-note text-center" style="margin-top:14px">Dica: use as teclas A, B, C, D para responder mais rápido.</p>
+          </div>
+        </div>
+
+        <!-- ====== TELA 2: PERGUNTA ====== -->
+        <div id="screen-quiz" style="display:none">
+          <div class="quiz-card">
+            <div class="quiz-progress"><div class="quiz-progress__bar" id="qProgressBar"></div></div>
+            <div class="quiz-meta">
+              <span id="qCount">Pergunta 1 de 8</span>
+              <span id="qScoreLive">Acertos: 0</span>
+              <span class="quiz-timer" id="qTimer">⏱ 25s</span>
+            </div>
+            <div class="quiz-question" id="qText">—</div>
+            <div class="quiz-options" id="qOptions"></div>
+            <div class="quiz-explain" id="qExplain"></div>
+            <div class="quiz-foot">
+              <a class="btn btn--outline" href="sobre-livro.html">Sair</a>
+              <button class="btn btn--primary" id="qNext" style="visibility:hidden">Próxima →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== TELA 3: RESULTADO ====== -->
+        <div id="screen-result" style="display:none">
+          <div class="quiz-card text-center">
+            <div class="medal" id="rMedal">🏆</div>
+            <h2 id="rTitle" style="margin-bottom:4px">Resultado</h2>
+            <div class="result-score" id="rScore">0/8</div>
+            <p id="rMsg" class="mx-auto" style="max-width:46ch;margin-top:12px">—</p>
+
+            <div class="badge-row" id="rBadges"></div>
+
+            <hr class="divider" style="margin:8px 0 24px" />
+
+            <!-- Entrar no ranking -->
+            <h3>Entre no ranking da gincana</h3>
+            <form id="rankForm" style="max-width:420px;margin:14px auto 0">
+              <div class="field" style="display:flex;gap:10px;margin-bottom:10px">
+                <input type="text" id="rankName" placeholder="Seu nome ou apelido" maxlength="24" aria-label="Seu nome" />
+                <button class="btn btn--cool" type="submit" style="white-space:nowrap">Salvar</button>
+              </div>
+              <div class="alert" id="rankSaved">🎉 Pontuação registrada no ranking!</div>
+            </form>
+
+            <div id="rMiniRanking" style="margin:24px 0"></div>
+
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+              <a class="btn btn--primary" id="rShareWa" target="_blank" rel="noopener">📲 Compartilhar no WhatsApp</a>
+              <a class="btn btn--outline" id="rShareX" target="_blank" rel="noopener">Compartilhar no X</a>
+              <button class="btn btn--ghost" id="retryBtn" style="color:var(--berry-400);border-color:var(--line-strong)">↻ Jogar de novo</button>
+            </div>
+            <p style="margin-top:24px">Gostou? <a href="onde-comprar.html"><strong>Conheça o livro completo →</strong></a></p>
+            <p class="form-note"><a href="ranking.html">Ver ranking completo da gincana</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js" data-page="quiz"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

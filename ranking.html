@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking da Gincana — Mentes Conectadas</title>
+  <meta name="description" content="Veja os melhores desempenhos na gincana de IA e neurodesenvolvimento infantil de Mentes Conectadas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a> › Ranking da Gincana</div>
+      <h1>🏆 Ranking da Gincana</h1>
+      <p>Os melhores desempenhos da gincana Mentes Conectadas. Jogue, pontue e suba no ranking!</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="max-width:820px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+          <h2 style="margin:0">Tabela de líderes</h2>
+          <a class="btn btn--primary" href="quiz.html">🎮 Jogar agora</a>
+        </div>
+        <div id="rankFull"></div>
+        <p class="form-note" style="margin-top:14px">ℹ️ Demonstração: o ranking combina resultados de exemplo com as pontuações que você registrou neste navegador.</p>
+
+        <div class="cta-band reveal" style="margin-top:40px">
+          <h2>Quer aparecer aqui no topo?</h2>
+          <p>Teste seus conhecimentos sobre IA e neurodesenvolvimento infantil e registre sua pontuação.</p>
+          <a class="btn btn--primary btn--lg" href="quiz.html">Iniciar a gincana →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js" data-page="ranking"></script>
+  <script>
+    (function () {
+      var RANK_KEY = "mc_ranking_v1", TOTAL = 8;
+      var seed = [
+        { name: "Mariana N.", score: 8, date: "06/06/2026" },
+        { name: "ProfRodrigo", score: 8, date: "05/06/2026" },
+        { name: "Helena V.", score: 8, date: "04/06/2026" },
+        { name: "Lucas R.", score: 7, date: "06/06/2026" },
+        { name: "Camila M.", score: 7, date: "03/06/2026" },
+        { name: "neurofa_22", score: 7, date: "02/06/2026" },
+        { name: "João T.", score: 6, date: "05/06/2026" },
+        { name: "Vanessa C.", score: 6, date: "01/06/2026" },
+        { name: "edu_tech", score: 5, date: "30/05/2026" },
+        { name: "Paulo N.", score: 5, date: "29/05/2026" }
+      ];
+      function load() { try { return JSON.parse(localStorage.getItem(RANK_KEY)) || []; } catch (e) { return []; } }
+      function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+      var mine = load().map(function (r) { return { name: r.name, score: r.score, date: r.date, mine: true }; });
+      var all = seed.concat(mine).sort(function (a, b) { return b.score - a.score; });
+      var rows = all.map(function (r, i) {
+        var pos = i + 1;
+        var posCls = pos <= 3 ? " rank-pos--" + pos : "";
+        var medal = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : "";
+        return "<tr" + (r.mine ? ' style="background:rgba(224,101,163,.10)"' : "") + ">" +
+          '<td><span class="rank-pos' + posCls + '">' + medal + " " + pos + "º</span></td>" +
+          "<td>" + esc(r.name) + (r.mine ? ' <span class="pill">você</span>' : "") + "</td>" +
+          '<td><strong style="color:var(--berry-400)">' + r.score + "/" + TOTAL + "</strong></td>" +
+          '<td class="muted">' + r.date + "</td></tr>";
+      }).join("");
+      document.getElementById("rankFull").innerHTML =
+        '<table class="rank-table"><thead><tr><th>Posição</th><th>Participante</th><th>Pontos</th><th>Data</th></tr></thead><tbody>' +
+        rows + "</tbody></table>";
+    })();
+  </script>
+</body>
+</html>

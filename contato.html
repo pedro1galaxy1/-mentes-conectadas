@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — Mentes Conectadas</title>
+  <meta name="description" content="Fale com a equipe de Mentes Conectadas: imprensa, palestras, parcerias ou dúvidas de leitores." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a> › Contato</div>
+      <h1>Fale com a gente</h1>
+      <p>Imprensa, palestras, parcerias ou dúvidas de leitores — respondemos em até 2 dias úteis.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2" style="gap:48px;align-items:start">
+        <!-- Formulário -->
+        <div class="card reveal">
+          <h2 style="font-size:1.6rem">Envie sua mensagem</h2>
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="cName">Nome completo *</label>
+              <input type="text" id="cName" name="name" required placeholder="Seu nome" />
+            </div>
+            <div class="field">
+              <label for="cEmail">E-mail *</label>
+              <input type="email" id="cEmail" name="email" required placeholder="seu@email.com" />
+            </div>
+            <div class="field">
+              <label for="cSubject">Assunto *</label>
+              <select id="cSubject" name="subject" required>
+                <option value="">Selecione...</option>
+                <option>Imprensa / Entrevista</option>
+                <option>Convite para palestra</option>
+                <option>Parceria / Comercial</option>
+                <option>Dúvida de leitor</option>
+                <option>Enviar depoimento</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cMessage">Mensagem *</label>
+              <textarea id="cMessage" name="message" required placeholder="Escreva sua mensagem..."></textarea>
+            </div>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink-500);margin-bottom:16px">
+              <input type="checkbox" id="cConsent" required style="width:auto;margin-top:4px" />
+              <span>Li e concordo com a <a href="privacidade.html">Política de Privacidade</a> e autorizo o tratamento dos meus dados (LGPD).</span>
+            </label>
+            <button class="btn btn--primary btn--block btn--lg" type="submit">Enviar mensagem</button>
+            <div class="alert" id="contactOk" style="margin-top:16px">✅ Mensagem enviada com sucesso! Obrigado pelo contato.</div>
+            <p class="form-note" style="margin-top:10px">* Campos obrigatórios. Demonstração: nenhum dado é realmente enviado.</p>
+          </form>
+        </div>
+
+        <!-- Infos -->
+        <div class="reveal">
+          <span class="eyebrow">Outros canais</span>
+          <h2 style="font-size:1.6rem">Prefere falar direto?</h2>
+          <div class="grid" style="gap:16px;margin-top:18px">
+            <div class="store"><div class="store__logo">✉️</div><div><div class="store__name">E-mail</div><div class="store__meta">contato@mentesconectadas.com.br</div></div></div>
+            <div class="store"><div class="store__logo">📰</div><div><div class="store__name">Imprensa</div><div class="store__meta">imprensa@mentesconectadas.com.br</div></div></div>
+            <div class="store"><div class="store__logo">🎤</div><div><div class="store__name">Palestras</div><div class="store__meta">agenda@mentesconectadas.com.br</div></div></div>
+            <div class="store"><div class="store__logo">📱</div><div><div class="store__name">WhatsApp</div><div class="store__meta">+55 (11) 90000-0000</div></div></div>
+          </div>
+          <div class="card" style="margin-top:24px;background:var(--surface-2)">
+            <h3>Para jornalistas</h3>
+            <p class="muted" style="margin-bottom:14px">Fotos em alta, releases e biografia oficial estão no kit de imprensa.</p>
+            <a class="btn btn--outline" href="imprensa.html">Acessar kit de imprensa →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js" data-page="contato"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!this.checkValidity()) { this.reportValidity(); return; }
+      document.getElementById("contactOk").classList.add("show");
+      this.reset();
+      this.querySelector("button[type=submit]").textContent = "Enviado ✓";
+    });
+  </script>
+</body>
+</html>
